@@ -1,0 +1,36 @@
+server:
+  port: ${APP_PORT:8080}
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:2048MB}
+      max-request-size: ${MAX_UPLOAD_SIZE:2048MB}
+
+logging:
+  level:
+    root: INFO
+
+app:
+  env: ${APP_ENV:development}
+  jwt-secret: ${JWT_SECRET:dev-secret-change-in-production}
+  db-path: ${DB_PATH:./data/db/susuper.db}
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  transcode-dir: ${TRANSCODE_DIR:./data/transcoded}
+  srs-host: ${SRS_HOST:localhost}
+  srs-rtmp-port: ${SRS_RTMP_PORT:1935}
+  srs-api-port: ${SRS_API_PORT:1985}
+  ffmpeg-bin: ${FFMPEG_BIN:ffmpeg}
+  ffprobe-bin: ${FFPROBE_BIN:ffprobe}
+  transcode-concurrency: ${TRANSCODE_CONCURRENCY:2}
+  transcode-resolution: ${TRANSCODE_RESOLUTION:1920x1080}
+  transcode-fps: ${TRANSCODE_FPS:25}
+  transcode-gop: ${TRANSCODE_KEYFRAME_INTERVAL:50}
+  transcode-audio-bitrate: ${TRANSCODE_AUDIO_BITRATE:128k}
+  transcode-audio-rate: ${TRANSCODE_AUDIO_SAMPLERATE:44100}
+  ffmpeg-max-retries: ${FFMPEG_MAX_RETRIES:3}
+  ffmpeg-retry-delay-seconds: ${FFMPEG_RETRY_DELAY_SECONDS:3}
+  sms-api-url: ${SMS_API_URL:}
+  sms-api-key: ${SMS_API_KEY:}
+  sms-super-admin-phones: ${SMS_SUPER_ADMIN_PHONES:}
+  admin-initial-password: ${ADMIN_INITIAL_PASSWORD:Admin@2025!}

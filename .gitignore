@@ -1,0 +1,17 @@
+.DS_Store
+.env
+
+backend-java/target/
+backend-java/.mvn/
+
+frontend/node_modules/
+frontend/dist/
+
+data/db/*.db
+data/db/*.db-shm
+data/db/*.db-wal
+data/uploads/
+data/transcoded/
+backend-java/data/
+
+*.log

@@ -1,0 +1,60 @@
+version: '3.9'
+
+services:
+  srs:
+    image: ossrs/srs:5
+    container_name: susuper-java-srs
+    restart: unless-stopped
+    ports:
+      - "${RTMP_PORT:-1935}:1935"
+      - "${SRS_API_PORT:-1985}:1985"
+      - "${SRS_HTTP_PORT:-8088}:8080"
+    volumes:
+      - ./srs/conf/srs.conf:/usr/local/srs/conf/srs.conf:ro
+      - srs_dvr:/usr/local/srs/objs/nginx/html
+    command: ./objs/srs -c /usr/local/srs/conf/srs.conf
+
+  backend:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+    container_name: susuper-java-backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./data/uploads:/app/data/uploads
+      - ./data/transcoded:/app/data/transcoded
+      - ./data/db:/app/data/db
+      - /proc/net/dev:/host/proc/net/dev:ro
+    environment:
+      - SRS_HOST=srs
+      - SRS_RTMP_PORT=1935
+      - SRS_API_PORT=1985
+      - DB_PATH=/app/data/db/susuper.db
+      - UPLOAD_DIR=/app/data/uploads
+      - TRANSCODE_DIR=/app/data/transcoded
+      - TZ=Asia/Shanghai
+    depends_on:
+      srs:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: susuper-java-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3080}:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  srs_dvr:
+
+networks:
+  default:
+    name: susuper-java-net
